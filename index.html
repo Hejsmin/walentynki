@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pierdolone Walentynki</title>
+    <style>
+        body {
+            background-color: #ffeef0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; 
+            color: #d63384;
+        }
+
+        #container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            z-index: 100;
+        }
+
+        button {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover { background-color: #ff758f; transform: scale(1.05); }
+
+        input {
+            padding: 12px;
+            width: 80%;
+            border: 2px solid #ffb3c1;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+        }
+
+        .hidden { display: none !important; }
+        #error-msg { color: #ff0000; font-weight: bold; margin-top: 5px; height: 20px; }
+
+        /* EKRAN KOŃCOWY */
+        #final-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+        }
+
+        #final-text {
+            font-size: 70px;
+            font-weight: bold;
+            color: #ff4d6d;
+            text-shadow: 3px 3px 15px rgba(255, 255, 255, 0.8);
+            z-index: 200;
+            text-align: center;
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        .cat-img {
+            position: absolute;
+            width: 180px;
+            border: 6px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: 5px;
+            z-index: 10;
+        }
+
+        /* Rozmieszczenie 15 zdjęć - poprawione c15 */
+        .c1 { top: 5%; left: 5%; transform: rotate(-10deg); }
+        .c2 { top: 2%; left: 35%; transform: rotate(5deg); }
+        .c3 { top: 5%; right: 5%; transform: rotate(15deg); }
+        .c4 { top: 30%; left: 2%; transform: rotate(-15deg); }
+        .c5 { top: 35%; right: 2%; transform: rotate(12deg); }
+        .c6 { bottom: 5%; left: 5%; transform: rotate(-8deg); }
+        .c7 { bottom: 2%; left: 40%; transform: rotate(3deg); }
+        .c8 { bottom: 5%; right: 5%; transform: rotate(-15deg); }
+        .c9 { top: 60%; left: 10%; transform: rotate(10deg); }
+        .c10 { top: 65%; right: 12%; transform: rotate(-5deg); }
+        .c11 { top: 15%; left: 18%; transform: rotate(-5deg); width: 150px; }
+        .c12 { top: 18%; right: 20%; transform: rotate(8deg); width: 150px; }
+        .c13 { bottom: 15%; left: 25%; transform: rotate(-12deg); width: 140px; }
+        .c14 { bottom: 20%; right: 25%; transform: rotate(10deg); width: 140px; }
+        .c15 { top: 12%; right: 32%; transform: rotate(-7deg); width: 160px; } /* Przesunięte ze środka */
+
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <div id="step-0">
+        <button onclick="nextStep()">Kliknij</button>
+    </div>
+
+    <div id="quiz-area" class="hidden">
+        <h2 id="question-text">Pytanie</h2>
+        <input type="text" id="answer-input" placeholder="Wpisz odpowiedź..." onkeydown="if(event.key==='Enter') checkAnswer()">
+        <br>
+        <button onclick="checkAnswer()">Prześlij</button>
+        <p id="error-msg" class="hidden">Nie zgadłaś</p>
+    </div>
+</div>
+
+<div id="final-screen" class="hidden">
+    <div id="final-text">GG, Piękna!!!</div>
+    
+    <img src="https://i.pinimg.com/736x/af/85/cd/af85cd30bedffbb5779005ceef09b38c.jpg" class="cat-img c1">
+    <img src="https://i.pinimg.com/1200x/0e/65/e8/0e65e83fa307bbe54c7407549924c79c.jpg" class="cat-img c2">
+    <img src="https://i.pinimg.com/1200x/1d/c7/8b/1dc78b6a2ae495309748ef99179c0316.jpg" class="cat-img c3">
+    <img src="https://i.pinimg.com/736x/a7/7c/4a/a77c4a6ab542ef1f80782910cf230968.jpg" class="cat-img c4">
+    <img src="https://i.pinimg.com/736x/4d/0f/c7/4d0fc78a0f1c5e8595dbecea9e72f03e.jpg" class="cat-img c5">
+    <img src="https://i.pinimg.com/1200x/22/4f/88/224f8821e7bc3d48a99302b9adc652ed.jpg" class="cat-img c6">
+    <img src="https://i.pinimg.com/736x/c2/ec/84/c2ec84a51d28fb70e22e6b0d1a2d07c3.jpg" class="cat-img c7">
+    
+    <img src="https://i.pinimg.com/736x/53/a5/8a/53a58a514d6000021ad04d083f14c176.jpg" class="cat-img c8">
+    <img src="https://i.pinimg.com/736x/5d/83/54/5d835496fde804a40f08dea1113fda1c.jpg" class="cat-img c9">
+    <img src="https://i.pinimg.com/736x/4c/ad/29/4cad29294ec33170469df405b13b296b.jpg" class="cat-img c10">
+    <img src="https://i.pinimg.com/736x/bd/42/48/bd42486e01f6d2ed1a21040bbf70f9f4.jpg" class="cat-img c11">
+    <img src="https://i.pinimg.com/736x/4d/cf/37/4dcf37b1499a001ce9190b9efe3dd29b.jpg" class="cat-img c12">
+    <img src="https://i.pinimg.com/736x/66/cf/f6/66cff68f2b93ab34e13186ecda871559.jpg" class="cat-img c13">
+    <img src="https://i.pinimg.com/736x/0a/cb/c4/0acbc4443c6f8f34c1d167c27a32e767.jpg" class="cat-img c14">
+    <img src="https://i.pinimg.com/1200x/d1/3b/fd/d13bfda344c87429c85c14879e2a0000.jpg" class="cat-img c15">
+</div>
+
+<script>
+    let currentStep = 0;
+    const questions = [
+        { q: "Jaka była pierwsza gierka, w którą razem graliśmy?", a: "valorant" },
+        { q: "Kiedy poznaliśmy się lepiej? (W nocy czy w dzień?)", a: "nocy" },
+        { q: "Jak nazywała się pierwsza stronka z skinami, przy której dobrze się bawiliśmy?", a: "g4skins" },
+        { q: "Jak nazywa się ten stwór o którym tyle mówiłaś?", a: "kikimora" },
+        { q: "Na punkcie jakiej gry mam hopla (zainteresowanie duże)?", a: "conan exiles" },
+        { q: "A druga gra (którą kazałem ci obczaić)?", a: "conqueror's blade" },
+        { q: "Kto ma większego?", a: "wiki" }
+    ];
+
+    function nextStep() {
+        document.getElementById('step-0').classList.add('hidden');
+        document.getElementById('quiz-area').classList.remove('hidden');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        document.getElementById('question-text').innerText = questions[currentStep].q;
+        document.getElementById('answer-input').value = "";
+        document.getElementById('error-msg').classList.add('hidden');
+    }
+
+    function checkAnswer() {
+        const input = document.getElementById('answer-input');
+        const error = document.getElementById('error-msg');
+        const userAnswer = input.value.toLowerCase().trim();
+
+        if (userAnswer === questions[currentStep].a) {
+            currentStep++;
+            if (currentStep < questions.length) {
+                loadQuestion();
+            } else {
+                showFinal();
+            }
+        } else {
+            error.classList.remove('hidden');
+        }
+    }
+
+    function showFinal() {
+        document.getElementById('container').classList.add('hidden');
+        document.getElementById('final-screen').classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>
